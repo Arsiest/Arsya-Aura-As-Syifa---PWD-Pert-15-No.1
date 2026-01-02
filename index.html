@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Pemrograman Web Dasar Pertemuan 15 Nomor 1</title>
+</head>
+<body>
+        <SCRIPT LANGUAGE="JavaScript">
+    function hitungDeterminan()
+    {
+    var A = document.formdata.nilaiA.value;
+    var B = document.formdata.nilaiB.value;
+    var C = document.formdata.nilaiC.value;
+    
+    if(A == "" || B == "" || C == "")
+    {
+        alert("Semua nilai A, B, dan C harus diisi!");
+        return;
+    }
+
+    A = parseFloat(A);
+    B = parseFloat(B);
+    C = parseFloat(C);
+
+    var determinan = B * B - 4 * A * C;
+    
+    var keterangan = "";
+    if(determinan > 0)
+    {
+        keterangan = "Determinan lebih dari nol, berada di atas garis kurva";
+    }
+    else if(determinan == 0)
+    {
+        keterangan = "Determinan sama dengan nol, berada di garis kurva";
+    }
+    else
+    {
+        keterangan = "Determinan kurang dari nol, berada di bawah garis kurva";
+    }
+    
+    document.getElementById("hasil").innerHTML = 
+        "<h3>Hasil Perhitungan:</h3>" +
+        "<p>Nilai A = " + A + "</p>" +
+        "<p>Nilai B = " + B + "</p>" +
+        "<p>Nilai C = " + C + "</p>" +
+        "<p><strong>Determinan = " + determinan + "</strong></p>" +
+        "<p><strong>Keterangan: " + keterangan + "</strong></p>";
+    }
+    </SCRIPT>
+    </head>
+    <body>
+    <FORM NAME="formdata">
+    <h2>Kalkulator Determinan</h2>
+    <h4>Rumus: Determinan = B × B - 4 × A × C</h4>
+
+    Masukkan nilai A:<br>
+    <INPUT TYPE="text" NAME="nilaiA"><br><br>
+
+    Masukkan nilai B:<br>
+    <INPUT TYPE="text" NAME="nilaiB"><br><br>
+
+    Masukkan nilai C:<br>
+    <INPUT TYPE="text" NAME="nilaiC"><br><br>
+
+    <INPUT TYPE="button" VALUE="Hitung Determinan" onClick="hitungDeterminan()">
+    <INPUT TYPE="reset" VALUE="Reset">
+    </FORM>
+
+    <div id="hasil"></div>
+    </body>
+</html>
